@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Pretendard:Medium';
+  src: url('/fonts/Pretendard-Medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard:Bold';
+  src: url('/fonts/Pretendard-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard:Regular';
+  src: url('/fonts/Pretendard-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard:SemiBold';
+  src: url('/fonts/Pretendard-SemiBold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme {
+  --font-medium-face: 'Pretendard:Medium', system-ui, sans-serif;
+  --font-bold-face: 'Pretendard:Bold', system-ui, sans-serif;
+  --font-regular-face: 'Pretendard:Regular', system-ui, sans-serif;
+  --font-semibold-face: 'Pretendard:SemiBold', system-ui, sans-serif;
+  --color-ink: #1d1d1f;
+  --color-slate-copy: #656c79;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    --gutter: clamp(16px, 4.444vw, 96px);
+    font-family: var(--font-medium-face);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ───────── premotio 인터랙션 ─────────
+   값은 premotio.com 번들에서 그대로 가져옴.
+   --ease-back = back.out(1.7), --ease-p3 = power3.out (motion.ts가 linear()로 정확히 채움) */
+:root {
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-p3: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-nav: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. 상단 메뉴: 내리면 숨고 올리면 나타남 (transform .45s cubic-bezier(.16,1,.3,1)) */
+.app-nav {
+  --nav-top: clamp(12px, 1.389vw, 20px);
+  transform: translateY(calc(-100% - var(--nav-top)));
+  transition: transform 0.45s var(--ease-nav);
+}
+.app-nav.is-active,
+.app-nav:focus-within {
+  transform: none;
+}
+
+/* 2. 메뉴 링크 roll: 글자가 위로 빠지고 아래에서 새 글자가 올라옴
+      go  = .45s power3.out / come = .7s back.out(1.7) / stagger .025s / 이동 135% / 세로 늘림 1.3 */
+.roll {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.roll__text {
+  color: transparent;
+}
+.roll__lines {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-0.15em -0.15em -0.2em);
+  pointer-events: none;
+}
+.roll__line {
+  position: absolute;
+  inset: 0;
+  white-space: pre;
+}
+.roll__ch {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform;
+}
+.roll__now .roll__ch {
+  transform-origin: 50% 100%;
+  transition: transform 0.7s var(--ease-back) calc(var(--i) * 0.025s);
+}
+.roll__next .roll__ch {
+  transform-origin: 50% 0%;
+  transform: translateY(135%) scaleY(1.3);
+  transition: transform 0.45s var(--ease-p3) calc(var(--i) * 0.025s);
+}
+.roll-host.is-over .roll__now .roll__ch {
+  transform: translateY(-135%) scaleY(1.3);
+  transition: transform 0.45s var(--ease-p3) calc(var(--i) * 0.025s);
+}
+.roll-host.is-over .roll__next .roll__ch {
+  transform: none;
+  transition: transform 0.7s var(--ease-back) calc(var(--i) * 0.025s);
+}
+
+/* 3. 검정 CTA 버튼: 화살표가 끝을 잡아당겼다 튕겨 나가고, 반대편에서 새 화살표가 들어옴 */
+.app-button {
+  --pull-start: 0;
+  --pull-end: 0;
+  --height: 39px;
+  --radius: calc(var(--height) / 2);
+  --reach-start: calc(var(--pull-start) * 1rem / 16);
+  --reach-end: calc(var(--pull-end) * 1rem / 16);
+  --tip-start: max(var(--radius) / 2, var(--radius) + var(--pull-start) * 0.075rem);
+  --tip-end: max(var(--radius) / 2, var(--radius) + var(--pull-end) * 0.075rem);
+  isolation: isolate;
+  position: relative;
+  display: inline-flex;
+  white-space: nowrap;
+}
+.app-button__skin {
+  position: absolute;
+  z-index: -1;
+  top: 2.5px;
+  bottom: 2.5px;
+  left: calc(var(--reach-start) * -1);
+  right: calc(var(--reach-end) * -1);
+  background: var(--color-ink);
+  border-radius: var(--tip-start) var(--tip-end) var(--tip-end) var(--tip-start) / var(--radius);
+  transform: scaleY(calc(1 - (var(--pull-start) + var(--pull-end)) * 0.003));
+}
+.app-button__skin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-nav);
+}
+.app-button.is-shaded .app-button__skin::after {
+  opacity: 1;
+}
+.app-button__frame {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  clip-path: inset(2.5px calc(var(--reach-end) * -1) 2.5px calc(var(--reach-start) * -1) round var(--tip-start) var(--tip-end) var(--tip-end) var(--tip-start) / var(--radius));
+}
+.app-button__content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.app-button__label,
+.app-button__arrow-end {
+  display: inline-block;
+}
+.app-button__arrow-start {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+}
+
+/* 4. 커서 렌즈: 이미지·배경에만. WebGL이 준비되면 캔버스가 이미지 자리를 대신함 */
+.lens-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+.lens-ready > .lens-canvas,
+.lens-canvas.is-ready {
+  opacity: 1;
+}
+img.lens-src.is-covered {
+  opacity: 0;
+}
