@@ -54,7 +54,7 @@
   }
 
   body {
-    --gutter: clamp(16px, 4.444vw, 96px);
+      --gutter: max(clamp(16px, 4.444vw, 96px), calc((100vw - 1250px) / 2));
     font-family: var(--font-medium-face);
     font-weight: 500;
     color: var(--color-ink);
