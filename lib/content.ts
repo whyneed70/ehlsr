@@ -13,11 +13,72 @@ export const menu = [
   { href: '/works', label: 'Works' },
 ] as const
 
-// 작업 목록. slug가 상세 페이지 주소가 됨 (/works/project-1)
-export const projects = [
-  { slug: 'project-1', title: 'Project 1', summary: 'About this project.', detail: '이 프로젝트는 어디서 어떻게 누구랑 언제 한 프로젝트로' },
-  { slug: 'project-2', title: 'Project 2', summary: 'About this project.', detail: '이 프로젝트는 어디서 어떻게 누구랑 언제 한 프로젝트로' },
-  { slug: 'project-3', title: 'Project 3', summary: 'About this project.', detail: '이 프로젝트는 어디서 어떻게 누구랑 언제 한 프로젝트로' },
+// ───────── 작업 목록 ─────────
+// 프로젝트 하나 = { ... } 한 덩어리. 순서대로 홈·Works에 카드로 나오고, slug가 상세 페이지 주소가 됨 (/works/skibee)
+// 이미지는 public/assets/works/ 폴더에 넣고 '/assets/works/파일이름.jpg'처럼 적어요. 비워 두면('') 회색 상자로 보여요.
+// text는 문단 목록이에요. 문단 하나에 세 문장 안으로.
+export type Section = { title: string; text: string[]; image?: string }
+export type Project = {
+  slug: string
+  title: string
+  summary: string // 카드 첫 줄 (영문)
+  detail: string // 카드 둘째 줄, 상세 페이지 제목 아래 한 줄
+  cover: string // 카드·상세 맨 위 이미지
+  role: string
+  period: string
+  team: string
+  sections: Section[]
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'project-1',
+    title: 'Project 1',
+    summary: 'About this project.',
+    detail: '이 프로젝트는 어디서 어떻게 누구랑 언제 한 프로젝트로',
+    cover: '',
+    role: '역할',
+    period: '기간',
+    team: '함께한 사람',
+    sections: [
+      { title: 'Problem', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Process', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Solution', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Learned', text: ['내용을 넣을 자리예요.'] },
+    ],
+  },
+  {
+    slug: 'project-2',
+    title: 'Project 2',
+    summary: 'About this project.',
+    detail: '이 프로젝트는 어디서 어떻게 누구랑 언제 한 프로젝트로',
+    cover: '',
+    role: '역할',
+    period: '기간',
+    team: '함께한 사람',
+    sections: [
+      { title: 'Problem', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Process', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Solution', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Learned', text: ['내용을 넣을 자리예요.'] },
+    ],
+  },
+  {
+    slug: 'project-3',
+    title: 'Project 3',
+    summary: 'About this project.',
+    detail: '이 프로젝트는 어디서 어떻게 누구랑 언제 한 프로젝트로',
+    cover: '',
+    role: '역할',
+    period: '기간',
+    team: '함께한 사람',
+    sections: [
+      { title: 'Problem', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Process', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Solution', text: ['내용을 넣을 자리예요.'], image: '' },
+      { title: 'Learned', text: ['내용을 넣을 자리예요.'] },
+    ],
+  },
 ]
 
 export const history = [
